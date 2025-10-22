@@ -5,68 +5,120 @@ import no.hvl.dat100.oppgave1.*;
 
 public class Blogg {
 
-	// TODO: objektvariable 
+	private Innlegg[] innleggstabell;
+    private int nesteledig;
 
 	public Blogg() {
-		throw new UnsupportedOperationException(TODO.constructor("Blogg"));
+		this.innleggstabell = new Innlegg[20];
+        this.nesteledig = 0;
 	}
 
 	public Blogg(int lengde) {
-		throw new UnsupportedOperationException(TODO.constructor("Blogg"));
+		this.innleggstabell = new Innlegg[lengde];
+        this.nesteledig = 0;
 	}
 
 	public int getAntall() {
-		throw new UnsupportedOperationException(TODO.method());
+		return nesteledig;
 	}
 	
 	public Innlegg[] getSamling() {
-		throw new UnsupportedOperationException(TODO.method());
+		return innleggstabell;
 
 	}
 	
 	public int finnInnlegg(Innlegg innlegg) {
 
-		throw new UnsupportedOperationException(TODO.method());
+		for (int i = 0; i < nesteledig; i++) {
+            if (innleggstabell[i].erLik(innlegg)) {
+                return i;
+            }
+        }
+        return -1;
 	}
 
 	public boolean finnes(Innlegg innlegg) {
-		throw new UnsupportedOperationException(TODO.method());
+		return finnInnlegg(innlegg) != -1;
 	}
 
 	public boolean ledigPlass() {
-		throw new UnsupportedOperationException(TODO.method());
+		return nesteledig < innleggstabell.length;
 
 	}
 	
 	public boolean leggTil(Innlegg innlegg) {
 
-		throw new UnsupportedOperationException(TODO.method());
+		if (!finnes(innlegg) && ledigPlass()) {
+            innleggstabell[nesteledig] = innlegg;
+            nesteledig++;
+            return true;
+        } else  {
+            return false;
+        }
 	}
 	
 	public String toString() {
-		throw new UnsupportedOperationException(TODO.method());
+		String resultat = nesteledig + "\n";
+        for (int i = 0; i < nesteledig; i++) {
+            resultat += innleggstabell[i].toString();
+        }
+        return resultat;
 	}
 
 	// valgfrie oppgaver nedenfor
 	
 	public void utvid() {
-		throw new UnsupportedOperationException(TODO.method());
+		Innlegg[] nyTabell = new Innlegg[innleggstabell.length * 2];
+        for (int i = 0; i < innleggstabell.length; i++) {
+            nyTabell[i] = innleggstabell[i];
+        }
+        innleggstabell = nyTabell;
 	}
 	
 	public boolean leggTilUtvid(Innlegg innlegg) {
 
-		throw new UnsupportedOperationException(TODO.method());
-		
+		if (!finnes(innlegg)) {
+            if (!ledigPlass()) {
+                utvid();
+            }
+            innleggstabell[nesteledig] = innlegg;
+            nesteledig++;
+            return true;
+        }
+        return false;
 	}
 	
 	public boolean slett(Innlegg innlegg) {
 		
-		throw new UnsupportedOperationException(TODO.method());
+		int index = finnInnlegg(innlegg);
+        if (index != -1) {
+            for (int i = index; i < nesteledig - 1; i++) {
+                innleggstabell[i] = innleggstabell[i + 1];
+            }
+            innleggstabell[nesteledig - 1] = null;
+            nesteledig--;
+            return true;
+        }
+        return false;
 	}
 	
 	public int[] search(String keyword) {
 		
-		throw new UnsupportedOperationException(TODO.method());
+		int count = 0;
 
+        for (int i = 0; i < nesteledig; i++) {
+            if (innleggstabell[i].toString().contains(keyword)) {
+                count++;
+            }
+        }
+        int[] ids = new int[count];
+        int j = 0;
+        for (int i = 0; i < nesteledig; i++) {
+            if (innleggstabell[i].toString().contains(keyword)) {
+                ids[j] = innleggstabell[i].getId();
+                j++;
+            }
+        }
+        return ids;
 	}
 }
