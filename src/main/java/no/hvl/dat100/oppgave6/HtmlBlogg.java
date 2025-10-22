@@ -4,6 +4,8 @@ import no.hvl.dat100.common.TODO;
 import no.hvl.dat100.oppgave1.Innlegg;
 import no.hvl.dat100.oppgave3.Blogg;
 
+import java.util.Collection;
+
 public class HtmlBlogg extends Blogg {
 
 	public HtmlBlogg() {
@@ -18,7 +20,13 @@ public class HtmlBlogg extends Blogg {
 	
 	@Override
 	public String toString() {
-		throw new UnsupportedOperationException(TODO.method());
-		
+		String returnString = HTMLPREFIX;
+
+		for (int i = 0; i < super.getAntall(); i++) {
+			returnString = returnString + this.getSamling()[i].toHTML() + "<hr>\n";
+		}
+
+		returnString = returnString + HTMLPOSTFIX;
+		return returnString;
 	}
 }

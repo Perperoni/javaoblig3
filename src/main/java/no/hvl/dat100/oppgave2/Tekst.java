@@ -42,14 +42,11 @@ public class Tekst extends Innlegg {
 	}
 	
 	// Metoden nedenfor er kun for valgfri oppgave 6
+	@Override
 	public String toHTML() {
-			
-		return "<div>\n" +
-                "<h2>" + getBruker() + "</h2>\n" +
-                "<p>" + getDato() + "</p>\n" +
-                "<p>" + tekst + "</p>\n" +
-                "<p>Likes: " + getLikes() + "</p>\n" +
-                "</div>\n";
+		return
+				super.toHTML() +
+				"<p>" + getTekst() + "</p>\n";
 				
 	}
 }

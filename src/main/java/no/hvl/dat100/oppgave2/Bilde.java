@@ -38,14 +38,11 @@ public class Bilde extends Tekst {
 	}
 
 	// Metoden nedenfor er kun for valgfri oppgave 6
+	@Override
 	public String toHTML() {
-        return "<div>\n" +
-                "<h2>" + getBruker() + "</h2>\n" +
-                "<p>" + getDato() + "</p>\n" +
-                "<img src=\"" + url + "\" alt=\"bilde\" />\n" +
-                "<p>" + getTekst() + "</p>\n" +
-                "<p>Likes: " + getLikes() + "</p>\n" +
-                "</div>\n";
+        return
+                super.toHTML() +
+                "<iframe src=\"" + url + "\" alt=\"bilde\" height=600 width=800></iframe>";
 				
 	}
 }

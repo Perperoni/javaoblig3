@@ -69,11 +69,7 @@ public abstract class Innlegg {
 	
 	// Metoden nedenfor er kun for valgfri oppgave 6
 	public String toHTML() {
-        return "<div>\n" +
-                "<h2>" + bruker + "</h2>\n" +
-                "<p>" + dato + "</p>\n" +
-                "<p>Likes: " + likes + "</p>\n" +
-                "</div>\n";
+        return "<h2>" + bruker + "@" + dato + " [" + likes + "]</h2>\n";
 				
 	}
 }
