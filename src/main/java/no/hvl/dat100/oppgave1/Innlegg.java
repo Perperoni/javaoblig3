@@ -3,75 +3,77 @@ package no.hvl.dat100.oppgave1;
 import no.hvl.dat100.common.TODO;
 
 public abstract class Innlegg {
-	
-	// TODO - deklarering av objektvariable
+    private int id;
+    private String bruker;
+    private String dato;
+    private int likes;
 	
 	public Innlegg() {
 		
 	}
-	
+	//uten likes
 	public Innlegg(int id, String bruker, String dato) {
+		this.id = id;
+        this.bruker = bruker;
+        this.dato = dato;
+        this.likes = 0;
 
-		// TODO 
-		throw new UnsupportedOperationException(TODO.constructor("Innlegg"));
 	}
-
+    //med likes
 	public Innlegg(int id, String bruker, String dato, int likes) {
+        this.id = id;
+        this.bruker = bruker;
+        this.dato = dato;
+        this.likes = likes;
 
-		// TODO - START
-		
-		throw new UnsupportedOperationException(TODO.constructor("Innlegg"));
 	}
 	
 	public String getBruker() {
-		
-		throw new UnsupportedOperationException(TODO.method());
-
+		return bruker;
 	}
 
 	public void setBruker(String bruker) {
-		throw new UnsupportedOperationException(TODO.method());
+        this.bruker = bruker;
 	}
 
 	public String getDato() {
-		throw new UnsupportedOperationException(TODO.method());
-		
+        return dato;
 	}
 
 	public void setDato(String dato) {
-		throw new UnsupportedOperationException(TODO.method());
+        this.dato = dato;
 	}
 
 	public int getId() {
-		throw new UnsupportedOperationException(TODO.method());
-
+        return id;
 	}
 
 	public int getLikes() {
-		throw new UnsupportedOperationException(TODO.method());
-
+        return likes;
 	}
 	
 	public void doLike () {
-		throw new UnsupportedOperationException(TODO.method());
+		likes++;
 	}
 	
 	public boolean erLik(Innlegg innlegg) {
-		throw new UnsupportedOperationException(TODO.method());
+		return this.id == innlegg.getId();
 
 	}
 	
 	@Override
 	public String toString() {
-		
-		throw new UnsupportedOperationException(TODO.method());
+        return id + "\n" + bruker + "\n" + dato + "\n" + likes + "\n";
 				
 	}
 	
 	// Metoden nedenfor er kun for valgfri oppgave 6
 	public String toHTML() {
-		
-		throw new UnsupportedOperationException(TODO.method());
+        return "<div>\n" +
+                "<h2>" + bruker + "</h2>\n" +
+                "<p>" + dato + "</p>\n" +
+                "<p>Likes: " + likes + "</p>\n" +
+                "</div>\n";
 				
 	}
 }
